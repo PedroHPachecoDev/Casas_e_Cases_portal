@@ -1,75 +1,116 @@
-// Integração com a API Vista Host CRM
-// Funções puras e assíncronas — sem estado, sem JSX
+import { useEffect, useState } from 'react';
+import type { Property } from '../data/serraContent';
 
-// ---------------------------------------------------------------------------
-// Tipos
-// ---------------------------------------------------------------------------
-
-export type ImovelField =
-  | 'Codigo'
-  | 'Categoria'
-  | 'Bairro'
-  | 'Cidade'
-  | 'Dormitorios'
-  | 'Suites'
-  | 'Vagas';
-
-export type Imovel = {
-  Codigo?: string;
-  Categoria?: string;
-  Bairro?: string;
-  Cidade?: string;
-  Dormitorios?: number;
-  Suites?: number;
-  Vagas?: number;
+export type ImovelPhotoApi = {
+  code: string;
+  urlPhoto: string;
+  urlPhotoSmall: string;
+  featuredPhoto: string;
 };
 
-export type ListarImoveisParams = {
-  fields?: ImovelField[];
-  order?: Record<string, 'asc' | 'desc'>;
-  pagina?: number;
-  quantidade?: number;
+export type ImovelDataApi = {
+  code: number;
+  category: string;
+  neighborhood: string;
+  city: string;
+  dormitory: number;
+  suite: number;
+  vacancies: number;
 };
 
-// ---------------------------------------------------------------------------
-// Configuração da API
-// ---------------------------------------------------------------------------
+export type ImovelApiItem = {
+  data: ImovelDataApi;
+  photos: ImovelPhotoApi[];
+};
 
-const API_KEY = import.meta.env.VITE_VISTA_API_KEY ?? '';
-const API_BASE_URL = 'https://casascas-rest.vistahost.com.br';
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
 
-function apiUrl(path: string) {
-  return `${API_BASE_URL}${path}`;
+function formatTitleCase(value: string | undefined): string {
+  if (!value) return '';
+  return value
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 }
 
-// ---------------------------------------------------------------------------
-// Funções de API
-// ---------------------------------------------------------------------------
+function formatCount(count: number, singular: string, plural: string): string | null {
+  if (!count || count <= 0) return null;
+  return `${count} ${count === 1 ? singular : plural}`;
+}
 
-/**
- * Lista imóveis do CRM Vista Host.
- * A API key deve estar em VITE_VISTA_API_KEY no arquivo .env
- */
-export async function listarImoveis(params: ListarImoveisParams = {}): Promise<Imovel[]> {
-  const {
-    fields = ['Codigo', 'Categoria', 'Bairro', 'Cidade', 'Dormitorios', 'Suites', 'Vagas'],
-    order = { Bairro: 'asc' },
-    pagina = 1,
-    quantidade = 10,
-  } = params;
+export function getFeaturedPhotoUrl(photos: ImovelPhotoApi[]): string {
+  if (!Array.isArray(photos) || photos.length === 0) return '';
 
-  const pesquisa = {
-    fields,
-    order,
-    paginacao: { pagina, quantidade },
+  const featured =
+    photos.find((photo) => photo.featuredPhoto?.trim().toLowerCase() === 'sim') ??
+    photos[0];
+
+  return featured?.urlPhoto || featured?.urlPhotoSmall || '';
+}
+
+export function mapImovelToProperty(item: ImovelApiItem): Property {
+  const { data, photos } = item;
+  const neighborhood = formatTitleCase(data.neighborhood);
+  const city = formatTitleCase(data.city);
+
+  const metaParts = [
+    formatCount(data.dormitory, 'quarto', 'quartos'),
+    formatCount(data.suite, 'suíte', 'suítes'),
+    formatCount(data.vacancies, 'vaga', 'vagas'),
+  ].filter((part): part is string => Boolean(part));
+
+  return {
+    id: data.code,
+    image: getFeaturedPhotoUrl(photos ?? []),
+    tag: data.category,
+    title: neighborhood || data.category,
+    text: [neighborhood, city].filter(Boolean).join(', '),
+    meta: metaParts.join(' · '),
+    value: `Cód. ${data.code}`,
   };
-
-  const pesquisaString = encodeURIComponent(JSON.stringify(pesquisa));
-  const url = apiUrl(`/imoveis/listar?key=${API_KEY}&showtotal=1&pesquisa=${pesquisaString}`);
-
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Erro ao listar imóveis: ${res.status}`);
-
-  const data = await res.json();
-  return data.Imoveis ?? data ?? [];
 }
+
+export async function fetchImoveis(signal?: AbortSignal): Promise<Property[]> {
+  const response = await fetch(`${API_BASE_URL}/v1/imoveis`, { signal });
+
+  if (!response.ok) {
+    throw new Error(`Erro ao carregar imóveis (${response.status})`);
+  }
+
+  const payload: ImovelApiItem | ImovelApiItem[] = await response.json();
+  const items = Array.isArray(payload) ? payload : payload ? [payload] : [];
+
+  return items.map(mapImovelToProperty);
+}
+
+export function useImoveis() {
+  const [imoveis, setImoveis] = useState<Property[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchImoveis(controller.signal)
+      .then((data) => {
+        setImoveis(data);
+        setError(null);
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setError(err instanceof Error ? err.message : 'Erro ao carregar imóveis.');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  return { imoveis, loading, error };
+}
+

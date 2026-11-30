@@ -11,8 +11,8 @@ import {
   ilhaHeroSlides,
   ilhaLocalLife,
   ilhaPageCopy,
-  ilhaProperties,
 } from '../../data/ilhaContent';
+import { useImoveis } from '../../api/imoveisApi';
 import './style.css';
 
 type IlhaPageProps = {
@@ -21,6 +21,7 @@ type IlhaPageProps = {
 
 export function IlhaPage({ detail = false }: IlhaPageProps) {
   const copy = ilhaPageCopy;
+  const { imoveis, loading, error } = useImoveis();
 
   return (
     <>
@@ -49,7 +50,9 @@ export function IlhaPage({ detail = false }: IlhaPageProps) {
             kicker={copy.properties.kicker}
             title={copy.properties.title}
             description={copy.properties.description}
-            items={ilhaProperties}
+            items={imoveis}
+            loading={loading}
+            error={error}
           />
 
           <LocalLifeSectionComponent
