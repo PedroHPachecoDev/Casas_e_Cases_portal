@@ -21,7 +21,7 @@ type SerraPageProps = {
 
 export function SerraPage({ detail = false }: SerraPageProps) {
   const copy = serraPageCopy;
-  const { imoveis, loading, error } = useImoveis();
+  const { imoveis, loading, error } = useImoveis('Rancho Queimado');
 
   return (
     <div className="serraPage">

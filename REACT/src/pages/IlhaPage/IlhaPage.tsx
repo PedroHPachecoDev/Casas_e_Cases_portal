@@ -21,7 +21,7 @@ type IlhaPageProps = {
 
 export function IlhaPage({ detail = false }: IlhaPageProps) {
   const copy = ilhaPageCopy;
-  const { imoveis, loading, error } = useImoveis();
+  const { imoveis, loading, error } = useImoveis('Florianópolis');
 
   return (
     <>

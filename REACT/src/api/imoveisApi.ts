@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Property } from '../data/serraContent';
+import { normalize } from '../utils/normalize';
 
 export type ImovelPhotoApi = {
   code: string;
@@ -72,7 +73,7 @@ export function mapImovelToProperty(item: ImovelApiItem): Property {
   };
 }
 
-export async function fetchImoveis(signal?: AbortSignal): Promise<Property[]> {
+export async function fetchImoveis(signal?: AbortSignal, city?: string): Promise<Property[]> {
   const response = await fetch(`${API_BASE_URL}/v1/imoveis`, { signal });
 
   if (!response.ok) {
@@ -82,10 +83,15 @@ export async function fetchImoveis(signal?: AbortSignal): Promise<Property[]> {
   const payload: ImovelApiItem | ImovelApiItem[] = await response.json();
   const items = Array.isArray(payload) ? payload : payload ? [payload] : [];
 
-  return items.map(mapImovelToProperty);
+  const normalizedCity = city ? normalize(city).trim() : '';
+  const filtered = normalizedCity
+    ? items.filter((item) => normalize(item.data?.city).trim() === normalizedCity)
+    : items;
+
+  return filtered.map(mapImovelToProperty);
 }
 
-export function useImoveis() {
+export function useImoveis(city?: string) {
   const [imoveis, setImoveis] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -93,7 +99,7 @@ export function useImoveis() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetchImoveis(controller.signal)
+    fetchImoveis(controller.signal, city)
       .then((data) => {
         setImoveis(data);
         setError(null);
@@ -109,7 +115,7 @@ export function useImoveis() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [city]);
 
   return { imoveis, loading, error };
 }
