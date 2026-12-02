@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 5vw;
+  padding: 15px 5vw;
   color: #fff;
   background: linear-gradient(180deg, rgba(5, 13, 22, 0.9), transparent);
 }
@@ -144,7 +144,7 @@
 
 @media (max-width: 900px) {
   .topbar {
-    padding: 18px 6vw;
+    padding: 10px 6vw;
   }
 
   .menuToggle {
@@ -176,8 +176,8 @@
     pointer-events: none;
     opacity: 0;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.25s ease,
-                visibility 0s linear 0.3s;
+      opacity 0.25s ease,
+      visibility 0s linear 0.3s;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -188,8 +188,8 @@
     pointer-events: auto;
     opacity: 1;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.25s ease,
-                visibility 0s linear 0s;
+      opacity 0.25s ease,
+      visibility 0s linear 0s;
   }
 
   .nav .language {
@@ -232,6 +232,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .locationSwitch::before,
   .locationOption,
   .nav,
