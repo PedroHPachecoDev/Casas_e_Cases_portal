@@ -52,6 +52,9 @@
   background: #fff;
   color: var(--navy);
   font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -80,10 +83,26 @@
 
 @media (max-width: 900px) {
   .localLifeCarousel {
+    position: relative;
     grid-template-columns: 1fr;
   }
 
   .carouselArrow {
-    display: none;
+    position: absolute;
+    top: 215px;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    box-shadow: 0 6px 16px rgba(14, 18, 20, 0.18);
+  }
+
+  .carouselArrow:first-of-type {
+    left: 12px;
+  }
+
+  .carouselArrow:last-of-type {
+    right: 12px;
   }
 }

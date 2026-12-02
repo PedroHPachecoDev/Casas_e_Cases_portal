@@ -11,6 +11,7 @@ export type HeroSlide = {
 };
 
 export type Property = {
+  id?: string | number;
   image: string;
   tag: string;
   title: string;

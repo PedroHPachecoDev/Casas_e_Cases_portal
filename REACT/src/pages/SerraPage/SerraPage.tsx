@@ -10,9 +10,9 @@ import {
   authorialProperties,
   heroSlides,
   localLife,
-  properties,
   serraPageCopy,
 } from '../../data/serraContent';
+import { useImoveis } from '../../api/imoveisApi';
 import './style.css';
 
 type SerraPageProps = {
@@ -21,6 +21,7 @@ type SerraPageProps = {
 
 export function SerraPage({ detail = false }: SerraPageProps) {
   const copy = serraPageCopy;
+  const { imoveis, loading, error } = useImoveis('Rancho Queimado');
 
   return (
     <div className="serraPage">
@@ -49,7 +50,9 @@ export function SerraPage({ detail = false }: SerraPageProps) {
             kicker={copy.properties.kicker}
             title={copy.properties.title}
             description={copy.properties.description}
-            items={properties}
+            items={imoveis}
+            loading={loading}
+            error={error}
           />
 
           <LocalLifeSectionComponent
