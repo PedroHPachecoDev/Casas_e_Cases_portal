@@ -24,7 +24,7 @@ export type ImovelApiItem = {
   photos: ImovelPhotoApi[];
 };
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'https://backend-casas-e-cases.onrender.com';
 
 function formatTitleCase(value: string | undefined): string {
   if (!value) return '';
