@@ -1,8 +1,68 @@
 .card {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+  will-change: transform;
   background: rgba(255, 255, 255, 0.58);
+  background-image: radial-gradient(
+    340px 340px at calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px),
+    color-mix(in srgb, var(--gold) 32%, transparent),
+    transparent
+  );
+  background-attachment: fixed;
   border: 1px solid rgba(17, 23, 28, 0.05);
   box-shadow: 0 12px 28px rgba(14, 18, 20, 0.04);
+}
+
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background-size: calc(100% + 2px) calc(100% + 2px);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.card[data-hovered='true']::before,
+.card[data-hovered='true']::after {
+  opacity: 1;
+}
+
+.card::before {
+  background-image: radial-gradient(
+    250px 250px at calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px),
+    color-mix(in srgb, var(--gold) 100%, transparent),
+    transparent 100%
+  );
+}
+
+.card::after {
+  background-image: radial-gradient(
+    180px 180px at calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px),
+    color-mix(in srgb, var(--gold) 95%, transparent),
+    transparent 100%
+  );
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .card img,

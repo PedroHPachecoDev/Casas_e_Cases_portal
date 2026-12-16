@@ -35,16 +35,6 @@ export function IlhaPage({ detail = false }: IlhaPageProps) {
           <HeroComponent slides={ilhaHeroSlides} description={copy.heroDescription} />
 
           <PropertySectionComponent
-            id="autorais"
-            kicker={copy.authorial.kicker}
-            title={copy.authorial.title}
-            description={copy.authorial.description}
-            items={ilhaAuthorialProperties}
-          />
-
-          <FeatureSectionComponent content={copy.feature} />
-
-          <PropertySectionComponent
             id="propriedades"
             kicker={copy.properties.kicker}
             title={copy.properties.title}
@@ -53,6 +43,24 @@ export function IlhaPage({ detail = false }: IlhaPageProps) {
             loading={loading}
             error={error}
           />
+
+          <PropertySectionComponent
+            id="autorais"
+            kicker={copy.authorial.kicker}
+            title={copy.authorial.title}
+            description={copy.authorial.description}
+            items={ilhaAuthorialProperties}
+          />
+
+          <PropertySectionComponent
+            id="lotes-destaque"
+            kicker={copy.lots.cards.kicker}
+            title={copy.lots.cards.title}
+            description={copy.lots.cards.description}
+            items={copy.lots.cards.items}
+          />
+
+          <FeatureSectionComponent content={copy.feature} />
 
           <LotsSectionComponent content={copy.lots} />
         </main>

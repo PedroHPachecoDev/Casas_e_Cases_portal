@@ -66,6 +66,12 @@ export type SerraPageContent = {
     kicker: string;
     title: string;
     description: string;
+    cards: {
+      kicker: string;
+      title: string;
+      description: string;
+      items: Property[];
+    };
     heroImage: string;
     heroImageAlt: string;
     heroTag: string;
@@ -267,9 +273,9 @@ export const serraPageCopy: SerraPageContent = {
     description: 'Projetos em que a Casas & Cases participa da concepção, desenvolvimento e valorização do ativo, da ideia à experiência final.',
   },
   properties: {
-    kicker: 'Propriedades',
-    title: 'Casas que merecem ser apresentadas de outra maneira.',
-    description: 'Em cada seleção, mostramos a residência, a propriedade como um todo e o contexto em que ela está inserida.',
+    kicker: 'Propriedades de terceiros',
+    title: 'Outras oportunidades na Serra Catarinense.',
+    description: 'Imóveis de terceiros cadastrados para a região, apresentados com as informações disponíveis de cada propriedade.',
   },
   feature: {
     image: images.paisagemP4,
@@ -288,6 +294,29 @@ export const serraPageCopy: SerraPageContent = {
     kicker: 'Lotes',
     title: 'Para quem prefere começar pelo potencial.',
     description: 'Terrenos selecionados não apenas por metragem, mas por implantação, paisagem, acesso e possibilidades reais de desenvolvimento.',
+    cards: {
+      kicker: 'Lotes em destaque',
+      title: 'Terrenos para construir com propósito.',
+      description: 'Opções selecionadas pela paisagem, localização e potencial de cada projeto.',
+      items: [
+        {
+          image: images.paisagemP3,
+          tag: 'Serra Catarinense',
+          title: 'Terrenos com horizonte aberto',
+          text: 'Escolhas para quem quer construir com calma, intenção e uma relação verdadeira com a paisagem.',
+          meta: 'Rancho Queimado, SC',
+          value: 'Consulte',
+        },
+        {
+          image: images.paisagemP2,
+          tag: 'Condomínios',
+          title: 'Lotes selecionados',
+          text: 'Opções em condomínios de Rancho Queimado para diferentes perfis de projeto e investimento.',
+          meta: 'Rancho Queimado, SC',
+          value: 'Consulte',
+        },
+      ],
+    },
     heroImage: images.paisagemP3,
     heroImageAlt: 'Paisagem de um terreno na serra',
     heroTag: 'Serra Catarinense',
