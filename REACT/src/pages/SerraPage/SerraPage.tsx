@@ -1,4 +1,3 @@
-import { HeroComponent } from '../../components/Hero/HeroComponent';
 import { PropertySectionComponent } from '../../components/PropertySection/PropertySectionComponent';
 import { FeatureSectionComponent } from '../../components/FeatureSection/FeatureSectionComponent';
 import { LocalLifeSectionComponent } from '../../components/LocalLifeSection/LocalLifeSectionComponent';
@@ -8,7 +7,6 @@ import { CtaSectionComponent } from '../../components/CtaSection/CtaSectionCompo
 import { FooterComponent } from '../../components/Footer/FooterComponent';
 import {
   authorialProperties,
-  heroSlides,
   localLife,
   serraPageCopy,
 } from '../../data/serraContent';
@@ -33,7 +31,11 @@ export function SerraPage({ detail = false }: SerraPageProps) {
         />
       ) : (
         <main>
-          <HeroComponent slides={heroSlides} description={copy.heroDescription} />
+          <LocalLifeSectionComponent
+            items={localLife}
+            basePath="/serra"
+            content={copy.localLife}
+          />
 
           <PropertySectionComponent
             id="autorais"
@@ -53,12 +55,6 @@ export function SerraPage({ detail = false }: SerraPageProps) {
             items={imoveis}
             loading={loading}
             error={error}
-          />
-
-          <LocalLifeSectionComponent
-            items={localLife}
-            basePath="/serra"
-            content={copy.localLife}
           />
 
           <LotsSectionComponent content={copy.lots} />

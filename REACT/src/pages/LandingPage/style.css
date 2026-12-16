@@ -1,6 +1,7 @@
 .landingPage {
   position: relative;
   display: flex;
+  animation: blurIn 1s ease both;
   max-width: none;
   min-height: 100svh;
   flex-direction: column;
@@ -601,6 +602,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+  .landingPage {
+    animation: none;
+    filter: none;
+    opacity: 1;
+  }
 
   .landingBrand {
     width: 10em;

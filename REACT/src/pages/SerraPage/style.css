@@ -11,7 +11,6 @@
 }
 
 .serraPage .card,
-.serraPage .localLifeFeature,
 .serraPage .lotHero,
 .serraPage .mini,
 .serraPage .localLifeDetailPhoto,
@@ -25,12 +24,23 @@
 
 .serraPage .featureGrid > div,
 .serraPage .cardBody,
-.serraPage .localLifeFeatureBody,
 .serraPage .lotText,
 .serraPage .mini,
 .serraPage .localLifeDetailInfo,
 .serraPage .cta {
   color: #171512;
+}
+
+.serraPage .localLifeSection .localLifeFeature {
+  background-color: transparent;
+}
+
+.serraPage .localLifeSection .localLifeFeatureBody {
+  color: #fff;
+}
+
+.serraPage .localLifeSection .localLifeFeatureBody p {
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .serraPage .meta strong {

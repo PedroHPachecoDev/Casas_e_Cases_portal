@@ -39,7 +39,7 @@ export function HeroComponent({
         ))}
       </div>
 
-      <div className="heroCopy">
+      <div className="heroCopy" key={activeSlide.image}>
         <div className="eyebrow">{activeSlide.label}</div>
         <h1>{activeSlide.text}</h1>
         <p>{description}</p>

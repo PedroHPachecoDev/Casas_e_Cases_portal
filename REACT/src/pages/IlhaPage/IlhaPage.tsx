@@ -1,7 +1,6 @@
 import { HeroComponent } from '../../components/Hero/HeroComponent';
 import { PropertySectionComponent } from '../../components/PropertySection/PropertySectionComponent';
 import { FeatureSectionComponent } from '../../components/FeatureSection/FeatureSectionComponent';
-import { LocalLifeSectionComponent } from '../../components/LocalLifeSection/LocalLifeSectionComponent';
 import { LocalLifeDetailComponent } from '../../components/LocalLifeDetail/LocalLifeDetailComponent';
 import { LotsSectionComponent } from '../../components/LotsSection/LotsSectionComponent';
 import { CtaSectionComponent } from '../../components/CtaSection/CtaSectionComponent';
@@ -53,12 +52,6 @@ export function IlhaPage({ detail = false }: IlhaPageProps) {
             items={imoveis}
             loading={loading}
             error={error}
-          />
-
-          <LocalLifeSectionComponent
-            items={ilhaLocalLife}
-            basePath="/ilha"
-            content={copy.localLife}
           />
 
           <LotsSectionComponent content={copy.lots} />
