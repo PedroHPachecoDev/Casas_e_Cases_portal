@@ -1,19 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { LocalLifeItem } from '../../data/serraContent';
-import { SectionHeadingComponent } from '../SectionHeading/SectionHeadingComponent';
 import './style.css';
-
-type LocalLifeSectionContent = {
-  kicker: string;
-  title: string;
-  description: string;
-};
 
 type LocalLifeSectionProps = {
   items: LocalLifeItem[];
   basePath: string;
-  content: LocalLifeSectionContent;
+  content: {
+    kicker: string;
+  };
 };
 
 export function LocalLifeSectionComponent({ items, basePath, content }: LocalLifeSectionProps) {
@@ -28,9 +23,11 @@ export function LocalLifeSectionComponent({ items, basePath, content }: LocalLif
 
   return (
     <section className="localLifeSection" id="vida-local">
-      <SectionHeadingComponent kicker={content.kicker} title={content.title}>
-        {content.description}
-      </SectionHeadingComponent>
+      <div className="sectionHead">
+        <div>
+          <div className="kicker">{content.kicker}</div>
+        </div>
+      </div>
 
       <div className="localLifeCarousel">
         <button type="button" className="carouselArrow" onClick={showPrevious} aria-label="Imagem anterior">
@@ -38,8 +35,13 @@ export function LocalLifeSectionComponent({ items, basePath, content }: LocalLif
         </button>
 
         <Link className="localLifeFeature" to={`${basePath}/vida-local/${currentItem.slug}`}>
-          <img src={currentItem.image} alt={currentItem.title} loading="lazy" />
-          <div className="localLifeFeatureBody">
+          <img
+            key={currentItem.image}
+            src={currentItem.image}
+            alt={currentItem.title}
+            loading="lazy"
+          />
+          <div className="localLifeFeatureBody" key={currentItem.image}>
             <div className="tag">{currentItem.tag}</div>
             <h3>{currentItem.title}</h3>
             <p>{currentItem.text}</p>

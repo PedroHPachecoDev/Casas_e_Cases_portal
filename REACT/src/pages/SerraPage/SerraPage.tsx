@@ -1,4 +1,3 @@
-import { HeroComponent } from '../../components/Hero/HeroComponent';
 import { PropertySectionComponent } from '../../components/PropertySection/PropertySectionComponent';
 import { FeatureSectionComponent } from '../../components/FeatureSection/FeatureSectionComponent';
 import { LocalLifeSectionComponent } from '../../components/LocalLifeSection/LocalLifeSectionComponent';
@@ -8,7 +7,6 @@ import { CtaSectionComponent } from '../../components/CtaSection/CtaSectionCompo
 import { FooterComponent } from '../../components/Footer/FooterComponent';
 import {
   authorialProperties,
-  heroSlides,
   localLife,
   serraPageCopy,
 } from '../../data/serraContent';
@@ -33,17 +31,11 @@ export function SerraPage({ detail = false }: SerraPageProps) {
         />
       ) : (
         <main>
-          <HeroComponent slides={heroSlides} description={copy.heroDescription} />
-
-          <PropertySectionComponent
-            id="autorais"
-            kicker={copy.authorial.kicker}
-            title={copy.authorial.title}
-            description={copy.authorial.description}
-            items={authorialProperties}
+          <LocalLifeSectionComponent
+            items={localLife}
+            basePath="/serra"
+            content={copy.localLife}
           />
-
-          <FeatureSectionComponent content={copy.feature} />
 
           <PropertySectionComponent
             id="propriedades"
@@ -55,11 +47,23 @@ export function SerraPage({ detail = false }: SerraPageProps) {
             error={error}
           />
 
-          <LocalLifeSectionComponent
-            items={localLife}
-            basePath="/serra"
-            content={copy.localLife}
+          <PropertySectionComponent
+            id="autorais"
+            kicker={copy.authorial.kicker}
+            title={copy.authorial.title}
+            description={copy.authorial.description}
+            items={authorialProperties}
           />
+
+          <PropertySectionComponent
+            id="lotes-destaque"
+            kicker={copy.lots.cards.kicker}
+            title={copy.lots.cards.title}
+            description={copy.lots.cards.description}
+            items={copy.lots.cards.items}
+          />
+
+          <FeatureSectionComponent content={copy.feature} />
 
           <LotsSectionComponent content={copy.lots} />
         </main>

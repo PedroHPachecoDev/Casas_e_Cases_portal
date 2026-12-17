@@ -32,6 +32,12 @@ export type IlhaPageContent = {
     kicker: string;
     title: string;
     description: string;
+    cards: {
+      kicker: string;
+      title: string;
+      description: string;
+      items: Property[];
+    };
     heroImage: string;
     heroImageAlt: string;
     heroTag: string;
@@ -233,9 +239,9 @@ export const ilhaPageCopy: IlhaPageContent = {
     description: 'Projetos em que a Casas & Cases participa da concepção, desenvolvimento e valorização do ativo, da ideia à experiência final.',
   },
   properties: {
-    kicker: 'Propriedades',
-    title: 'Imóveis que merecem ser apresentados de outra maneira.',
-    description: 'Em cada seleção, mostramos a residência, a propriedade como um todo e o contexto em que ela está inserida.',
+    kicker: 'Propriedades de terceiros',
+    title: 'Outras oportunidades em Florianópolis.',
+    description: 'Imóveis de terceiros cadastrados para a região, apresentados com as informações disponíveis de cada propriedade.',
   },
   feature: {
     image: images.paisagemP4,
@@ -254,6 +260,29 @@ export const ilhaPageCopy: IlhaPageContent = {
     kicker: 'Lotes',
     title: 'Para quem prefere começar pelo potencial.',
     description: 'Terrenos selecionados não apenas por metragem, mas por implantação, paisagem, acesso e possibilidades reais de desenvolvimento.',
+    cards: {
+      kicker: 'Lotes em destaque',
+      title: 'Terrenos para construir com propósito.',
+      description: 'Opções selecionadas pela paisagem, localização e potencial de cada projeto.',
+      items: [
+        {
+          image: images.paisagemP3,
+          tag: 'Florianópolis, SC',
+          title: 'Terrenos com horizonte aberto',
+          text: 'Escolhas para quem quer construir com calma, intenção e uma relação verdadeira com a paisagem.',
+          meta: 'Florianópolis, SC',
+          value: 'Consulte',
+        },
+        {
+          image: images.paisagemP2,
+          tag: 'Condomínios',
+          title: 'Lotes selecionados',
+          text: 'Opções em Florianópolis para diferentes perfis de projeto e investimento.',
+          meta: 'Florianópolis, SC',
+          value: 'Consulte',
+        },
+      ],
+    },
     heroImage: images.paisagemP3,
     heroImageAlt: 'Paisagem de um terreno na ilha',
     heroTag: 'Florianópolis, SC ',
