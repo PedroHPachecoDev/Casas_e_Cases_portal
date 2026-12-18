@@ -12,8 +12,7 @@ export type IlhaPageContent = {
   documentTitle: string;
   header: {
     links: [string, string][];
-    contactEmail: string;
-    contactLabel: string;
+    instagramHref: string;
     actionLabel: string;
   };
   heroDescription: string;
@@ -223,14 +222,12 @@ export const ilhaPageCopy: IlhaPageContent = {
   documentTitle: 'Casas & Cases Ilha',
   header: {
     links: [
-      ['Propriedades', '#propriedades'],
-      ['Lotes', '#lotes'],
+      ['Terceiros', '#propriedades'],
       ['Autorais', '#autorais'],
-      ['Institucional', '#institucional'],
+      ['Lotes', '#lotes'],
     ],
-    contactEmail: 'contato@casasecases.com.br',
-    contactLabel: 'Contato',
-    actionLabel: 'Conversar',
+    instagramHref: 'https://www.instagram.com/casasecases/',
+    actionLabel: 'Whatsapp',
   },
   heroDescription: 'Uma curadoria de residências, propriedades e lotes para quem procura mais do que um endereço.',
   authorial: {
@@ -317,7 +314,7 @@ export const ilhaPageCopy: IlhaPageContent = {
   },
   footer: {
     description: 'Curadoria imobiliária na Ilha de Florianópolis.',
-    instagramHref: 'https://www.instagram.com/casasecasesserra/',
+    instagramHref: 'https://www.instagram.com/casasecases/',
     navigationTitle: 'Navegação',
     links: [
       ['Propriedades', '#propriedades'],

@@ -68,6 +68,22 @@ main {
   padding: 95px 6vw 0;
 }
 
+main.locationPageMain {
+  padding-top: 120px;
+}
+
+@media (max-width: 900px) {
+  main.locationPageMain {
+    padding-top: 110px;
+  }
+}
+
+@media (max-width: 600px) {
+  main.locationPageMain {
+    padding-top: 152px;
+  }
+}
+
 .siteShell {
   min-height: 100vh;
   background: var(--paper);

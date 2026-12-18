@@ -30,27 +30,37 @@ export function LocalLifeSectionComponent({ items, basePath, content }: LocalLif
       </div>
 
       <div className="localLifeCarousel">
-        <button type="button" className="carouselArrow" onClick={showPrevious} aria-label="Imagem anterior">
-          &#10094;
-        </button>
-
-        <Link className="localLifeFeature" to={`${basePath}/vida-local/${currentItem.slug}`}>
+        <Link
+          key={currentItem.slug}
+          className="localLifeFeature"
+          to={`${basePath}/vida-local/${currentItem.slug}`}
+        >
           <img
-            key={currentItem.image}
             src={currentItem.image}
             alt={currentItem.title}
-            loading="lazy"
+            loading="eager"
           />
-          <div className="localLifeFeatureBody" key={currentItem.image}>
+          <div className="localLifeFeatureBody">
             <div className="tag">{currentItem.tag}</div>
             <h3>{currentItem.title}</h3>
             <p>{currentItem.text}</p>
           </div>
         </Link>
 
-        <button type="button" className="carouselArrow" onClick={showNext} aria-label="Próxima imagem">
-          &#10095;
-        </button>
+        <div className="localLifeControls">
+          <button type="button" className="carouselArrow" onClick={showPrevious} aria-label="Imagem anterior">
+            &#10094;
+          </button>
+          <span
+            className="localLifeCounter"
+            aria-label={`Imagem ${activeIndex + 1} de ${items.length}`}
+          >
+            {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+          </span>
+          <button type="button" className="carouselArrow" onClick={showNext} aria-label="Próxima imagem">
+            &#10095;
+          </button>
+        </div>
       </div>
     </section>
   );
