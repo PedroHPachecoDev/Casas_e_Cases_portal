@@ -30,7 +30,7 @@ export function SerraPage({ detail = false }: SerraPageProps) {
           content={copy.detail}
         />
       ) : (
-        <main>
+        <main className="locationPageMain">
           <LocalLifeSectionComponent
             items={localLife}
             basePath="/serra"
@@ -43,7 +43,7 @@ export function SerraPage({ detail = false }: SerraPageProps) {
             title={copy.properties.title}
             description={copy.properties.description}
             items={imoveis}
-            loading={loading}
+            loading={loading} 
             error={error}
           />
 

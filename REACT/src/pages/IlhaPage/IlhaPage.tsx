@@ -31,7 +31,7 @@ export function IlhaPage({ detail = false }: IlhaPageProps) {
           content={copy.detail}
         />
       ) : (
-        <main>
+        <main className="locationPageMain">
           <HeroComponent slides={ilhaHeroSlides} description={copy.heroDescription} />
 
           <PropertySectionComponent

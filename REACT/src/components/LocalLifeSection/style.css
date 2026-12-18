@@ -1,5 +1,9 @@
 .localLifeSection {
   position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
   height: 78vh;
   min-height: 630px;
   max-height: 800px;
@@ -105,12 +109,19 @@
   line-height: 1.7;
 }
 
-.carouselArrow {
+.localLifeControls {
   position: absolute;
   z-index: 4;
   right: 6vw;
   bottom: 52px;
   display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+}
+
+.carouselArrow {
+  display: inline-flex;
   width: 42px;
   height: 42px;
   align-items: center;
@@ -124,8 +135,12 @@
   transition: 0.2s ease;
 }
 
-.carouselArrow:first-of-type {
-  right: calc(6vw + 58px);
+.localLifeCounter {
+  min-width: 46px;
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .carouselArrow:hover {
@@ -180,20 +195,14 @@
     font-size: 14px;
   }
 
-  .carouselArrow {
+  .localLifeControls {
     right: auto;
-    bottom: 38px;
-    width: 42px;
-    height: 42px;
-    font-size: 18px;
-  }
-
-  .carouselArrow:first-of-type {
+    bottom: 45px;
     left: 6vw;
   }
 
-  .carouselArrow:last-of-type {
-    left: calc(6vw + 54px);
+  .carouselArrow {
+    font-size: 18px;
   }
 }
 

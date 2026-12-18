@@ -16,10 +16,10 @@ export function HeroComponent({
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % slides.length);
     }, 7000);
-    return () => clearInterval(timer);
+    return () => window.clearInterval(timer);
   }, [slides]);
 
   const activeSlide = slides[active % slides.length];
@@ -31,9 +31,7 @@ export function HeroComponent({
           <div
             className={`slide ${index === active ? 'active' : ''}`}
             key={slide.image}
-            style={{
-              backgroundImage: `linear-gradient(90deg, var(--hero-shade), rgba(7,17,28,.12)), url(${slide.image})`,
-            }}
+            style={{ backgroundImage: `url(${slide.image})` }}
             aria-hidden={index !== active}
           />
         ))}
